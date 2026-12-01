@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trabajos — JB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:         #000000;
+  --surface:    #0c0c0c;
+  --text-title: #FFFFFF;
+  --text-sub:   rgba(255,255,255,0.55);
+  --text-body:  rgba(255,255,255,0.35);
+  --text-label: rgba(255,255,255,0.28);
+  --text-nav:   rgba(255,255,255,0.60);
+  --border:     rgba(255,255,255,0.07);
+  --border-md:  rgba(255,255,255,0.12);
+  --cyan:       #00CFFF;
+  --cyan-dim:   rgba(0,207,255,0.25);
+  --amber:      #FF6B00;
+  --pink:       #FF2E93;
+  --serif:      'Playfair Display', serif;
+  --sans:       'Inter', sans-serif;
+  --prism: linear-gradient(90deg,#FF2D2D,#FF6B00,#FFD600,#00FF6A,#00CFFF,#2060FF,#8B2FFF,#FF2D2D);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text-title);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+body::after {
+  content: '';
+  position: fixed; inset: 0; z-index: 999; pointer-events: none; opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px;
+}
+
+@keyframes prism-move {
+  from { background-position: 0% 50%; }
+  to   { background-position: 200% 50%; }
+}
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: 60px; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border-bottom: 0.5px solid var(--border);
+}
+.logo {
+  font-family: var(--sans); font-size: 14px; font-weight: 500;
+  display: flex; align-items: center; gap: 9px; text-decoration: none; color: var(--text-title);
+}
+.logo-cube {
+  width: 28px; height: 28px; border-radius: 8px;
+  background: linear-gradient(145deg,#1a1a1a,#080808);
+  border: 0.5px solid rgba(255,255,255,0.1);
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.logo-cube::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+  background: var(--prism); background-size: 200%; animation: prism-move 3s linear infinite;
+}
+.logo-cube span { font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.8); z-index: 1; }
+
+.nav-pills {
+  display: flex; align-items: center; gap: 2px;
+  background: rgba(255,255,255,0.03); border: 0.5px solid var(--border);
+  border-radius: 100px; padding: 3px;
+}
+.npill {
+  font-size: 13px; color: var(--text-nav); padding: 6px 18px; border-radius: 100px;
+  cursor: pointer; transition: all 150ms ease; text-decoration: none; border: none; background: transparent;
+}
+.npill:hover { color: #fff; background: rgba(255,255,255,0.05); }
+.npill.active { color: #fff; background: rgba(255,255,255,0.07); border: 0.5px solid var(--border-md); }
+
+.nav-right { display: flex; gap: 8px; align-items: center; }
+.nbtn-prism {
+  font-family: var(--sans); font-size: 13px; color: #fff;
+  background: rgba(255,255,255,0.05); padding: 8px 20px; border-radius: 100px;
+  cursor: pointer; border: none; position: relative; overflow: hidden;
+  transition: all 150ms ease; text-decoration: none; display: inline-block;
+}
+.nbtn-prism::before {
+  content: ''; position: absolute; inset: 0; border-radius: 100px; padding: 1px;
+  background: var(--prism); background-size: 200%; animation: prism-move 3s linear infinite;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+
+/* ── PRISM LINE ── */
+.prism-line {
+  width: 100%; height: 1px;
+  background: var(--prism); background-size: 300%;
+  animation: prism-move 4s linear infinite;
+}
+
+/* ── HERO ── */
+.portfolio-hero {
+  min-height: 60vh;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 60px 48px 72px;
+  position: relative; overflow: hidden;
+  border-bottom: 0.5px solid var(--border);
+}
+.portfolio-hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 50% 100%, rgba(138,47,255,0.06) 0%, transparent 60%),
+              radial-gradient(ellipse 40% 40% at 80% 30%, rgba(255,107,0,0.04) 0%, transparent 50%);
+  pointer-events: none;
+}
+.portfolio-hero::after {
+  content: '';
+  position: absolute; inset: 0; pointer-events: none; opacity: 0.04;
+  background-image:
+    linear-gradient(rgba(138,47,255,0.6) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(138,47,255,0.6) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+.hero-eyebrow {
+  font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--cyan); font-weight: 500; margin-bottom: 20px;
+  position: relative; z-index: 2;
+}
+.hero-title {
+  font-family: var(--serif);
+  font-size: clamp(60px, 9vw, 120px);
+  font-weight: 900; line-height: 0.88; letter-spacing: -0.03em;
+  color: var(--text-title); max-width: 900px; margin-bottom: 28px;
+  position: relative; z-index: 2;
+}
+.hero-title em { font-style: italic; color: #8B2FFF; }
+.hero-subtitle {
+  font-size: 14px; line-height: 1.7; color: var(--text-body); max-width: 520px;
+  position: relative; z-index: 2;
+}
+.back-to-index {
+  position: absolute; top: 80px; left: 48px; z-index: 3;
+  font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: rgba(255,255,255,0.4); text-decoration: none;
+  display: flex; align-items: center; gap: 6px;
+  transition: color 150ms ease;
+}
+.back-to-index:hover { color: rgba(255,255,255,0.8); }
+.back-to-index::before { content: '←'; }
+
+/* ── CHAPTER HEADERS ── */
+.chapter-header {
+  padding: 80px 48px 40px;
+  border-bottom: 0.5px solid var(--border);
+  position: relative;
+}
+.chapter-tag {
+  font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--cyan); font-weight: 500; margin-bottom: 12px;
+}
+.chapter-title {
+  font-family: var(--serif);
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 900; letter-spacing: -0.03em; line-height: 0.95;
+  color: var(--text-title);
+}
+.chapter-desc {
+  font-size: 13px; color: var(--text-body); line-height: 1.7;
+  max-width: 600px; margin-top: 16px;
+}
+
+/* ── PROJECT CARDS GRID ── */
+.proj-section {
+  padding: 72px 48px;
+  border-bottom: 0.5px solid var(--border);
+}
+.proj-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+  margin-top: 48px;
+}
+.proj-card {
+  background: var(--surface);
+  border: 0.5px solid var(--border);
+  border-radius: 16px;
+  padding: 32px 28px;
+  display: flex; flex-direction: column; gap: 16px;
+  transition: border-color 200ms ease, transform 200ms ease;
+  position: relative; overflow: hidden;
+  text-decoration: none; color: inherit;
+}
+.proj-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: var(--prism); background-size: 200%;
+  animation: prism-move 4s linear infinite;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+.proj-card:hover { border-color: var(--border-md); transform: translateY(-3px); }
+.proj-card:hover::before { opacity: 1; }
+.proj-card-link { cursor: pointer; }
+.proj-card-link:hover { border-color: rgba(0,207,255,0.45); }
+
+.proj-top {
+  display: flex; justify-content: space-between; align-items: flex-start;
+}
+.proj-icon { font-size: 32px; line-height: 1; }
+.proj-arrow {
+  font-size: 20px; color: var(--cyan);
+  transition: color 150ms ease, transform 150ms ease;
+}
+.proj-card:hover .proj-arrow { color: #fff; transform: translate(2px, -2px); }
+.proj-title {
+  font-family: var(--serif); font-size: 22px; font-weight: 700;
+  letter-spacing: -0.02em; color: var(--text-title); line-height: 1.1;
+}
+.proj-desc {
+  font-size: 13px; line-height: 1.75; color: var(--text-body);
+  flex: 1;
+}
+.proj-tags {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px;
+}
+.tag {
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--text-label); background: rgba(255,255,255,0.04);
+  border: 0.5px solid var(--border); border-radius: 100px;
+  padding: 4px 10px;
+}
+
+/* ── FEATURED CAROUSEL ── */
+.carousel-section {
+  border-bottom: 0.5px solid var(--border);
+}
+.carousel-wrap {
+  display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+  gap: 0; scrollbar-width: none;
+}
+.carousel-wrap::-webkit-scrollbar { display: none; }
+.carousel-slide {
+  flex: 0 0 100%; scroll-snap-align: start;
+  display: grid; grid-template-columns: 1fr 1fr;
+  min-height: 440px;
+  border-bottom: 0.5px solid var(--border);
+}
+.carousel-img {
+  background: #0a0a0a; position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  border-right: 0.5px solid var(--border);
+  padding: 36px;
+}
+.carousel-img.theme-pirotecnia {
+  background: radial-gradient(ellipse 85% 75% at 80% 15%, rgba(255,107,0,0.18) 0%, #090706 75%);
+}
+.carousel-img.theme-nombres {
+  background: radial-gradient(ellipse 85% 75% at 80% 15%, rgba(255,46,147,0.20) 0%, #0b060a 75%);
+}
+.carousel-img.theme-palomas {
+  background: radial-gradient(ellipse 85% 75% at 80% 15%, rgba(0,207,255,0.18) 0%, #060a0d 75%);
+}
+
+/* Mini deck viewer inside .carousel-img */
+.ig-deck {
+  width: 100%;
+  max-width: 440px;
+  min-height: 330px;
+  background: rgba(12,12,14,0.92);
+  border: 0.5px solid var(--border-md);
+  border-radius: 16px;
+  padding: 26px 26px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+}
+.ig-deck-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ig-brand {
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 100px;
+  background: rgba(255,46,147,0.16);
+  border: 0.5px solid rgba(255,46,147,0.4);
+  color: #ff8bc2;
+  font-weight: 500;
+}
+.ig-counter {
+  font-family: monospace;
+  font-size: 11px;
+  color: var(--text-sub);
+}
+.ig-slide-heading {
+  font-family: var(--serif);
+  font-size: clamp(20px, 2.2vw, 25px);
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: #fff;
+  margin-bottom: 12px;
+}
+.ig-slide-body {
+  font-size: 13px;
+  line-height: 1.68;
+  color: rgba(255,255,255,0.74);
+}
+.ig-deck-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 0.5px solid var(--border);
+}
+.ig-arrow-btn {
+  padding: 6px 14px;
+  border-radius: 100px;
+  border: 0.5px solid var(--border-md);
+  background: rgba(255,255,255,0.04);
+  color: #fff;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease;
+}
+.ig-arrow-btn:hover:not(:disabled) {
+  background: rgba(255,255,255,0.12);
+  border-color: rgba(255,255,255,0.3);
+}
+.ig-arrow-btn:disabled {
+  opacity: 0.28;
+  cursor: not-allowed;
+}
+.ig-hint {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-label);
+}
+
+.carousel-text {
+  padding: 48px 40px;
+  display: flex; flex-direction: column; justify-content: center; gap: 20px;
+}
+.carousel-num {
+  font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--cyan); font-weight: 500;
+}
+.carousel-title {
+  font-family: var(--serif); font-size: clamp(24px, 3vw, 38px);
+  font-weight: 900; letter-spacing: -0.03em; line-height: 1;
+  color: var(--text-title);
+}
+.carousel-desc {
+  font-size: 13px; line-height: 1.75; color: var(--text-body);
+  max-width: 440px;
+}
+.carousel-tags {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px;
+}
+.carousel-nav {
+  display: flex; gap: 8px; padding: 20px 48px;
+  border-top: 0.5px solid var(--border);
+  background: var(--bg);
+}
+.carousel-dot {
+  width: 24px; height: 3px; border-radius: 2px; border: none; cursor: pointer;
+  background: var(--border-md); transition: background 150ms ease, width 150ms ease;
+}
+.carousel-dot.active { background: var(--cyan); width: 36px; }
+
+/* ── STAT ROW ── */
+.stat-row {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  border-bottom: 0.5px solid var(--border);
+}
+.stat-cell {
+  padding: 48px 40px;
+  border-right: 0.5px solid var(--border);
+}
+.stat-cell:last-child { border-right: none; }
+.stat-num {
+  font-family: var(--serif); font-size: clamp(40px, 5vw, 64px);
+  font-weight: 900; letter-spacing: -0.04em; line-height: 1;
+  margin-bottom: 8px;
+}
+.stat-num span {
+  background: var(--prism); background-size: 200%;
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  animation: prism-move 4s linear infinite;
+}
+.stat-label {
+  font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--text-label);
+}
+.stat-desc { font-size: 13px; color: var(--text-body); margin-top: 8px; line-height: 1.6; }
+
+/* ── CTA ── */
+.cta-section {
+  padding: 120px 48px;
+  text-align: center; position: relative; overflow: hidden;
+  border-top: 0.5px solid var(--border);
+}
+.cta-section::before {
+  content: '';
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 60% 60% at 50% 0%, rgba(138,47,255,0.07) 0%, transparent 60%);
+}
+.cta-title {
+  font-family: var(--serif); font-size: clamp(40px, 6vw, 80px);
+  font-weight: 900; letter-spacing: -0.03em; line-height: 0.9;
+  margin-bottom: 20px; position: relative; z-index: 2;
+}
+.cta-sub { font-size: 14px; color: var(--text-body); margin-bottom: 56px; position: relative; z-index: 2; }
+.cta-contacts {
+  display: flex; align-items: center; justify-content: center; gap: 48px;
+  position: relative; z-index: 2;
+}
+.cta-contact-item { display: flex; flex-direction: column; gap: 6px; }
+.cta-contact-val { font-size: 15px; font-weight: 500; color: var(--text-title); }
+.cta-contact-lbl {
+  font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-label);
+}
+
+/* ── FOOTER ── */
+footer {
+  padding: 24px 48px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-top: 0.5px solid var(--border); position: relative; z-index: 2;
+}
+footer p { font-size: 12px; color: var(--text-label); }
+.f-links { display: flex; gap: 24px; }
+.f-links a {
+  font-size: 12px; color: var(--text-label); text-decoration: none;
+  letter-spacing: 0.06em; text-transform: uppercase; transition: color 150ms ease;
+}
+.f-links a:hover { color: rgba(255,255,255,0.6); }
+
+/* ── FADE IN ── */
+.fi { opacity: 0; transform: translateY(18px); transition: opacity 0.75s ease, transform 0.75s ease; }
+.fi.on { opacity: 1; transform: none; }
+
+/* ── HAMBURGER MENU ── */
+.ham-btn {
+  display: none;
+  flex-direction: column; justify-content: center; align-items: center;
+  gap: 5px; width: 40px; height: 40px; cursor: pointer;
+  background: transparent; border: none; padding: 4px; z-index: 200;
+}
+.ham-btn span {
+  display: block; width: 22px; height: 1.5px;
+  background: rgba(255,255,255,0.7);
+  transition: all 250ms ease; transform-origin: center;
+}
+.ham-btn.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.ham-btn.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.ham-btn.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+.mobile-menu {
+  display: none;
+  position: fixed; top: 60px; left: 0; right: 0; z-index: 150;
+  background: rgba(0,0,0,0.97);
+  backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+  border-bottom: 0.5px solid var(--border);
+  padding: 20px 24px 28px;
+  flex-direction: column; gap: 4px;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  font-size: 16px; color: var(--text-nav); text-decoration: none;
+  padding: 14px 0; border-bottom: 0.5px solid var(--border);
+  display: block; transition: color 150ms ease;
+}
+.mobile-menu a:last-child { border-bottom: none; }
+.mobile-menu a:hover { color: #fff; }
+
+/* ── RESPONSIVE MÓVIL ── */
+@media (max-width: 768px) {
+  html, body { overflow-x: hidden; max-width: 100vw; }
+  nav { padding: 0 20px; }
+  .nav-pills { display: none; }
+  .nav-right { display: none; }
+  .ham-btn { display: flex; }
+
+  .portfolio-hero { padding: 80px 20px 48px; min-height: 50vh; }
+  .hero-title { font-size: clamp(42px, 11vw, 72px); }
+  .back-to-index { left: 20px; top: 70px; }
+
+  .chapter-header { padding: 48px 20px 24px; }
+
+  .proj-section { padding: 48px 20px; }
+  .proj-grid { grid-template-columns: 1fr; gap: 16px; margin-top: 32px; }
+
+  .carousel-slide { grid-template-columns: 1fr; min-height: auto; }
+  .carousel-img { min-height: auto; padding: 24px 20px; border-right: none; border-bottom: 0.5px solid var(--border); }
+  .ig-deck { min-height: 290px; }
+  .carousel-text { padding: 32px 20px; }
+  .carousel-nav { padding: 16px 20px; }
+
+  .stat-row { grid-template-columns: 1fr; }
+  .stat-cell { border-right: none; border-bottom: 0.5px solid var(--border); padding: 36px 20px; }
+  .stat-cell:last-child { border-bottom: none; }
+
+  .cta-section { padding: 80px 20px; }
+  .cta-contacts { flex-direction: column; gap: 28px; }
+  .cta-contact-val { font-size: 14px; }
+
+  footer { flex-direction: column; gap: 16px; padding: 24px 20px; text-align: center; }
+  .f-links { gap: 20px; justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="logo">
+    <div class="logo-cube"><span>JB</span></div>
+    Portfolio
+  </a>
+  <div class="nav-pills">
+    <a href="index.html#sobre-mi" class="npill">Sobre mí</a>
+    <a href="portfolio_gallery.html" class="npill">Fotos</a>
+    <a href="portfolio_video.html" class="npill">Vídeos</a>
+    <a href="trabajos.html" class="npill active">Trabajos</a>
+  </div>
+  <div class="nav-right">
+    <a href="index.html#contact" class="nbtn-prism">Contáctame</a>
+  </div>
+  <button class="ham-btn" id="hamBtn" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html#sobre-mi">Sobre mí</a>
+  <a href="portfolio_gallery.html">Fotos</a>
+  <a href="portfolio_video.html">Vídeos</a>
+  <a href="trabajos.html">Trabajos</a>
+  <a href="index.html#contact">Contáctame</a>
+</div>
+
+<!-- PRISM LINE -->
+<div class="prism-line"></div>
+
+<!-- HERO -->
+<section class="portfolio-hero">
+  <a href="index.html" class="back-to-index">Portfolio</a>
+  <div class="hero-eyebrow fi">Comunicación · Asociación Empatía</div>
+  <h1 class="hero-title fi">Tra<em>ba</em>jos</h1>
+  <p class="hero-subtitle fi">Proyectos de comunicación digital, estrategia en redes y producción de contenido realizados durante mi etapa en Asociación Empatía.</p>
+</section>
+
+<!-- STATS ROW -->
+<div class="stat-row">
+  <div class="stat-cell fi">
+    <div class="stat-num"><span>+10</span></div>
+    <div class="stat-label">Carruseles realizados</div>
+    <div class="stat-desc">Diseño y redacción de carruseles informativos para campañas de concienciación, divulgación legal y defensa animal.</div>
+  </div>
+  <div class="stat-cell fi">
+    <div class="stat-num"><span>3</span></div>
+    <div class="stat-label">Canales gestionados</div>
+    <div class="stat-desc">Instagram, LinkedIn y Newsletter: estrategia, planificación y publicación semanal en cada plataforma.</div>
+  </div>
+  <div class="stat-cell fi">
+    <div class="stat-num"><span>2</span></div>
+    <div class="stat-label">Apps IA desarrolladas</div>
+    <div class="stat-desc">Agencia de comunicación y generador automático de carruseles para escalar la producción de contenido.</div>
+  </div>
+</div>
+
+<!-- CHAPTER: CARRUSELES -->
+<div class="chapter-header fi">
+  <div class="chapter-tag">Capítulo 01 — Redes Sociales</div>
+  <h2 class="chapter-title">Carruseles de Instagram</h2>
+  <p class="chapter-desc">Diseño y redacción de carruseles informativos para campañas de sensibilización, divulgación normativa y defensa animal en Asociación Empatía.</p>
+</div>
+
+<section class="carousel-section">
+  <!-- Carousel slides -->
+  <div class="carousel-wrap" id="carousel1">
+
+    <!-- 01. El impacto de la pirotecnia -->
+    <div class="carousel-slide">
+      <div class="carousel-img theme-pirotecnia">
+        <div class="ig-deck" data-deck="pirotecnia">
+          <div class="ig-deck-top">
+            <span class="ig-brand">Asociación Empatía</span>
+            <span class="ig-counter" id="deck-counter-pirotecnia">1 / 6</span>
+          </div>
+          <div>
+            <div class="ig-slide-heading" id="deck-title-pirotecnia">El impacto de la pirotecnia</div>
+            <p class="ig-slide-body" id="deck-body-pirotecnia">Mientras el cielo se ilumina, miles de animales sufren ataques de pánico en silencio. Es momento de cuestionar cómo celebramos.</p>
+          </div>
+          <div class="ig-deck-controls">
+            <button type="button" class="ig-arrow-btn" id="deck-prev-pirotecnia" onclick="stepDeck('pirotecnia', -1)" disabled>‹ Anterior</button>
+            <span class="ig-hint">Diapositivas</span>
+            <button type="button" class="ig-arrow-btn" id="deck-next-pirotecnia" onclick="stepDeck('pirotecnia', 1)">Siguiente ›</button>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-text">
+        <div class="carousel-num">01 / CONCIENCIACIÓN</div>
+        <div class="carousel-title">El impacto de la pirotecnia</div>
+        <div class="carousel-desc">Campaña sobre el trauma acústico que provocan los petardos y fuegos artificiales en perros, gatos y aves urbanas (capaces de percibir hasta 60.000 Hz), el amparo de la Ley 17/2021 de seres sintientes y alternativas éticas como drones o pirotecnia silenciosa.</div>
+        <div class="carousel-tags">
+          <span class="tag">Diseño</span>
+          <span class="tag">Copywriting</span>
+          <span class="tag">Instagram</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 02. La guerra de los nombres -->
+    <div class="carousel-slide">
+      <div class="carousel-img theme-nombres">
+        <div class="ig-deck" data-deck="nombres">
+          <div class="ig-deck-top">
+            <span class="ig-brand">Asociación Empatía</span>
+            <span class="ig-counter" id="deck-counter-nombres">1 / 6</span>
+          </div>
+          <div>
+            <div class="ig-slide-heading" id="deck-title-nombres">La guerra de los nombres</div>
+            <p class="ig-slide-body" id="deck-body-nombres">La guerra por las denominaciones: Veganesa — Mayonesa vegana artesanal, 100% vegana, sin huevo y natural.</p>
+          </div>
+          <div class="ig-deck-controls">
+            <button type="button" class="ig-arrow-btn" id="deck-prev-nombres" onclick="stepDeck('nombres', -1)" disabled>‹ Anterior</button>
+            <span class="ig-hint">Diapositivas</span>
+            <button type="button" class="ig-arrow-btn" id="deck-next-nombres" onclick="stepDeck('nombres', 1)">Siguiente ›</button>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-text">
+        <div class="carousel-num">02 / DENOMINACIONES</div>
+        <div class="carousel-title">La guerra de los nombres</div>
+        <div class="carousel-desc">Análisis crítico sobre las restricciones a las denominaciones vegetales (como la Veganesa), las denuncias de la industria cárnica contra alternativas a la carne y el contraste entre su relato publicitario y la realidad de la producción intensiva.</div>
+        <div class="carousel-tags">
+          <span class="tag">Análisis crítico</span>
+          <span class="tag">Contenido</span>
+          <span class="tag">Instagram</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 03. Las grandes incomprendidas -->
+    <div class="carousel-slide">
+      <div class="carousel-img theme-palomas">
+        <div class="ig-deck" data-deck="palomas">
+          <div class="ig-deck-top">
+            <span class="ig-brand">Asociación Empatía</span>
+            <span class="ig-counter" id="deck-counter-palomas">1 / 10</span>
+          </div>
+          <div>
+            <div class="ig-slide-heading" id="deck-title-palomas">Las grandes incomprendidas</div>
+            <p class="ig-slide-body" id="deck-body-palomas">Las palomas son mucho más de lo que creemos y de lo que nos han contado.</p>
+          </div>
+          <div class="ig-deck-controls">
+            <button type="button" class="ig-arrow-btn" id="deck-prev-palomas" onclick="stepDeck('palomas', -1)" disabled>‹ Anterior</button>
+            <span class="ig-hint">Diapositivas</span>
+            <button type="button" class="ig-arrow-btn" id="deck-next-palomas" onclick="stepDeck('palomas', 1)">Siguiente ›</button>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-text">
+        <div class="carousel-num">03 / FAUNA URBANA</div>
+        <div class="carousel-title">Las grandes incomprendidas</div>
+        <div class="carousel-desc">Serie divulgativa de 10 diapositivas sobre las palomas urbanas (Columba livia): su papel histórico en las guerras mundiales, datos sanitarios oficiales frente al alarmismo, su protección legal europea y el caso real de Alvarito en Valencia.</div>
+        <div class="carousel-tags">
+          <span class="tag">Fauna urbana</span>
+          <span class="tag">Storytelling</span>
+          <span class="tag">Instagram</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <!-- Carousel dots -->
+  <div class="carousel-nav" id="carousel1-nav">
+    <button class="carousel-dot active" onclick="goSlide('carousel1', 0)" aria-label="Carrusel 1"></button>
+    <button class="carousel-dot" onclick="goSlide('carousel1', 1)" aria-label="Carrusel 2"></button>
+    <button class="carousel-dot" onclick="goSlide('carousel1', 2)" aria-label="Carrusel 3"></button>
+  </div>
+</section>
+
+<!-- CHAPTER: ESTRATEGIA DIGITAL -->
+<div class="chapter-header fi">
+  <div class="chapter-tag">Capítulo 02 — Estrategia</div>
+  <h2 class="chapter-title">Estrategia Digital</h2>
+  <p class="chapter-desc">Planificación y ejecución de la estrategia de comunicación digital de Asociación Empatía en múltiples canales, con análisis de métricas y optimización continua.</p>
+</div>
+
+<section class="proj-section">
+  <div class="proj-grid">
+
+    <div class="proj-card fi">
+      <div class="proj-top">
+        <div class="proj-icon">📊</div>
+      </div>
+      <div class="proj-title">Calendario Editorial</div>
+      <div class="proj-desc">Planificación mensual de contenidos para Instagram, LinkedIn y Newsletter, alineando las publicaciones con las campañas y fechas clave de la asociación.</div>
+      <div class="proj-tags">
+        <span class="tag">Planificación</span>
+        <span class="tag">Editorial</span>
+        <span class="tag">Contenido</span>
+      </div>
+    </div>
+
+    <div class="proj-card fi">
+      <div class="proj-top">
+        <div class="proj-icon">📈</div>
+      </div>
+      <div class="proj-title">Analítica e Informes</div>
+      <div class="proj-desc">Seguimiento de métricas clave: alcance, engagement, crecimiento de seguidores y conversión de donaciones. Informes mensuales para el equipo directivo.</div>
+      <div class="proj-tags">
+        <span class="tag">Analítica</span>
+        <span class="tag">KPIs</span>
+        <span class="tag">Reporting</span>
+      </div>
+    </div>
+
+    <div class="proj-card fi">
+      <div class="proj-top">
+        <div class="proj-icon">📧</div>
+      </div>
+      <div class="proj-title">Newsletter Mensual</div>
+      <div class="proj-desc">Diseño y redacción de la newsletter mensual de la asociación: historias de animales adoptados, noticias del equipo y próximas actividades.</div>
+      <div class="proj-tags">
+        <span class="tag">Email marketing</span>
+        <span class="tag">Redacción</span>
+        <span class="tag">Diseño</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CHAPTER: AGENCIA IA -->
+<div class="chapter-header fi">
+  <div class="chapter-tag">Capítulo 03 — Tecnología</div>
+  <h2 class="chapter-title">Agencia IA de Comunicación</h2>
+  <p class="chapter-desc">Desarrollo de aplicaciones web de comunicación potenciadas por inteligencia artificial para Asociación Empatía, con el objetivo de multiplicar la producción de contenido y asegurar la continuidad del equipo.</p>
+</div>
+
+<section class="proj-section">
+  <div class="proj-grid">
+
+    <a href="https://carrusel-dieta-mediterr-nea-486122096331.europe-west1.run.app" target="_blank" rel="noopener noreferrer" class="proj-card proj-card-link fi">
+      <div class="proj-top">
+        <div class="proj-icon">🤖</div>
+        <span class="proj-arrow">↗</span>
+      </div>
+      <div class="proj-title">Generador de Contenido</div>
+      <div class="proj-desc">Aplicación web que, a partir de una idea inicial, genera automáticamente la estructura y los textos de un carrusel listo para publicar en redes sociales.</div>
+      <div class="proj-tags">
+        <span class="tag">IA</span>
+        <span class="tag">Carruseles</span>
+        <span class="tag">Abrir app</span>
+      </div>
+    </a>
+
+    <div class="proj-card fi">
+      <div class="proj-top">
+        <div class="proj-icon">🎨</div>
+      </div>
+      <div class="proj-title">Asistente Visual</div>
+      <div class="proj-desc">Integración con herramientas de generación de imagen para crear assets visuales coherentes con la identidad gráfica de la asociación de forma ágil.</div>
+      <div class="proj-tags">
+        <span class="tag">IA generativa</span>
+        <span class="tag">Diseño</span>
+        <span class="tag">Branding</span>
+      </div>
+    </div>
+
+    <a href="https://agencia-de-comunicaci-n-empat-a-486122096331.europe-west1.run.app" target="_blank" rel="noopener noreferrer" class="proj-card proj-card-link fi">
+      <div class="proj-top">
+        <div class="proj-icon">🌐</div>
+        <span class="proj-arrow">↗</span>
+      </div>
+      <div class="proj-title">Agencia de Comunicación</div>
+      <div class="proj-desc">Interfaz web diseñada como agencia de comunicación para que el equipo de Empatía pueda planificar y lanzar campañas de forma autónoma sin conocimientos técnicos.</div>
+      <div class="proj-tags">
+        <span class="tag">Desarrollo web</span>
+        <span class="tag">UX</span>
+        <span class="tag">Abrir web</span>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section fi" id="contact">
+  <h2 class="cta-title">¿Hablamos?</h2>
+  <p class="cta-sub">Disponible para proyectos freelance, colaboraciones y roles a tiempo completo.</p>
+  <div class="cta-contacts">
+    <div class="cta-contact-item">
+      <span class="cta-contact-val">+34 626 290 816</span>
+      <span class="cta-contact-lbl">WhatsApp</span>
+    </div>
+    <div class="cta-contact-item">
+      <span class="cta-contact-val">jaime.brando98@gmail.com</span>
+      <span class="cta-contact-lbl">Gmail</span>
+    </div>
+    <div class="cta-contact-item">
+      <span class="cta-contact-val">@JBrando98</span>
+      <span class="cta-contact-lbl">Telegram</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 · Portfolio JB — Trabajos y Comunicación</p>
+  <div class="f-links">
+    <a href="https://github.com/jaimebrando98" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="https://www.instagram.com/jbphotografy98" target="_blank" rel="noopener noreferrer">Instagram</a>
+    <a href="https://www.linkedin.com/in/jaime-brando-medina-rojas/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+  </div>
+</footer>
+
+<script>
+// ── Contenido de los 3 carruseles ──
+const DECKS = {
+  pirotecnia: [
+    {
+      title: "El impacto de la pirotecnia",
+      body: "Mientras el cielo se ilumina, miles de animales sufren ataques de pánico en silencio. Es momento de cuestionar cómo celebramos."
+    },
+    {
+      title: "Un terror insoportable para sus oídos",
+      body: "Los perros y gatos perciben frecuencias sonoras de hasta 60.000 Hz (el triple que el ser humano). Un estallido pirotécnico equivale para ellos a una explosión ensordecedora e imprevista."
+    },
+    {
+      title: "Consecuencias graves en los animales",
+      body: "Infartos y paros cardiorrespiratorios por pánico; huidas descontroladas, atropellos y pérdidas; abandono de nidos y muertes masivas de aves urbanas desorientadas."
+    },
+    {
+      title: "La ley y la ética exigen empatía",
+      body: "La Ley 17/2021 reconoce a los animales como seres sintientes. Las administraciones públicas tienen la obligación legal y moral de garantizar su protección en eventos comunitarios."
+    },
+    {
+      title: "Alternativas éticas y modernas",
+      body: "Las ciudades del futuro ya no usan explosivos. Espectáculos de luz con drones, pirotecnia silenciosa y proyecciones láser son alternativas que protegen la salud de todos."
+    },
+    {
+      title: "Exige festejos respetuosos en tu ciudad",
+      body: "Firma las peticiones locales y exige a tu ayuntamiento una pirotecnia cero. Visita asociacionempatia.es, asóciate y suscríbete a nuestra newsletter."
+    }
+  ],
+  nombres: [
+    {
+      title: "La guerra de los nombres",
+      body: "La guerra por las denominaciones: Veganesa — Mayonesa vegana artesanal, 100% vegana, sin huevo y natural."
+    },
+    {
+      title: "La realidad detrás de esta guerra",
+      body: "Nos dicen que luchan por el consumidor, para que este no se confunda, pero... ¿De verdad importa cómo llamamos a los productos? ¿Esto solo nos distrae de nuestros objetivos?"
+    },
+    {
+      title: "El derecho que no nos pueden «arrebatar»",
+      body: "La industria cárnica está denunciando a las empresas que comercializan alternativas a la carne; esto no es solo una batalla cultural, es una batalla real contra quienes tratan de aliviar el sufrimiento animal."
+    },
+    {
+      title: "La cruda realidad",
+      body: "Intentan vender un relato que nada tiene que ver con la realidad: utilizan animales felices para hacernos creer que no hay crueldad en su sistema de producción, pero muchos de estos animales nacen y mueren sin siquiera ver la luz del sol o pisar el césped."
+    },
+    {
+      title: "La otra cara de la moneda",
+      body: "Si de verdad les importa no confundir a los consumidores, llamemos a cada cosa por su nombre (Leche industrial · Origen: granja mecanizada) y dejemos que sean los consumidores quienes decidan."
+    },
+    {
+      title: "No miremos a otro lado",
+      body: "No debemos perder el rumbo, nuestra lucha no se puede detener por cómo se debe de llamar a un producto. Visita asociacionempatia.es y suscríbete a nuestro Newsletter para no perderte nada."
+    }
+  ],
+  palomas: [
+    {
+      title: "Las grandes incomprendidas",
+      body: "Las palomas son mucho más de lo que creemos y de lo que nos han contado."
+    },
+    {
+      title: "Es hora de cambiar nuestra manera de mirarlas",
+      body: "Inteligentes, sociables y capaces de reconocer rostros humanos. Han convivido con nosotros desde hace siglos, pero hoy sufren el rechazo de las personas sin motivo alguno."
+    },
+    {
+      title: "Heroínas olvidadas de nuestro pasado",
+      body: "Durante las guerras mundiales fueron fieles ayudantes que salvaron miles de vidas transportando mensajes cruciales. No son invasoras; son las refugiadas de nuestra propia historia."
+    },
+    {
+      title: "Datos claros frente al alarmismo",
+      body: "El Ministerio de Agricultura ni siquiera las menciona en su último informe de zoonosis. Sanidad y el CECD confirman que el riesgo de que transmitan la gripe aviar a personas es «prácticamente cero»."
+    },
+    {
+      title: "Matar no funciona",
+      body: "El exterminio, además de ser éticamente inaceptable, es inútil: cuando se elimina a un grupo de palomas, ese espacio sin competencia es rápidamente ocupado por otras nuevas (efecto vacío)."
+    },
+    {
+      title: "La ley exige protegerlas",
+      body: "La paloma bravía (Columba livia) está protegida por la Directiva de Aves Europea (2009/147/CE), la Ley de Bienestar Animal (7/2023) y la Ley de Biodiversidad (42/2007), que obligan a priorizar métodos no letales."
+    },
+    {
+      title: "Una historia que nos toca muy de cerca",
+      body: "Hablamos de Alvarito, una de las palomas que un centro comercial de Valencia pretendía capturar, con el permiso del Ayuntamiento, para reducir la población de palomas."
+    },
+    {
+      title: "Alvarito",
+      body: "La historia de Alvarito movilizó a miles de personas en defensa de una convivencia ética y respetuosa con la fauna urbana en Valencia."
+    },
+    {
+      title: "Gracias a la empatía",
+      body: "Gracias a la empatía de las miles de personas que nos apoyasteis conseguimos suspender las capturas y Alvarito sigue visitando a su familia."
+    },
+    {
+      title: "Cambia tu manera de mirarlas, respeta sus vidas",
+      body: "Todos los animales urbanos merecen empatía y protección frente al maltrato y el desprecio social. Entra en asociacionempatia.es, asóciate y suscríbete a nuestra newsletter."
+    }
+  ]
+};
+
+const deckIndex = { pirotecnia: 0, nombres: 0, palomas: 0 };
+
+function stepDeck(key, delta) {
+  const slides = DECKS[key];
+  if (!slides) return;
+  const next = deckIndex[key] + delta;
+  if (next < 0 || next >= slides.length) return;
+  deckIndex[key] = next;
+
+  document.getElementById(`deck-counter-${key}`).textContent = `${next + 1} / ${slides.length}`;
+  document.getElementById(`deck-title-${key}`).textContent = slides[next].title;
+  document.getElementById(`deck-body-${key}`).textContent = slides[next].body;
+  document.getElementById(`deck-prev-${key}`).disabled = next === 0;
+  document.getElementById(`deck-next-${key}`).disabled = next === slides.length - 1;
+}
+
+// ── Fade-in observer ──
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); obs.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fi').forEach(el => obs.observe(el));
+
+// ── Hamburger menu ──
+const hamBtn = document.getElementById('hamBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+hamBtn.addEventListener('click', () => {
+  hamBtn.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+});
+mobileMenu.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    hamBtn.classList.remove('open');
+    mobileMenu.classList.remove('open');
+  });
+});
+
+// ── Carousel ──
+function goSlide(carouselId, index) {
+  const wrap = document.getElementById(carouselId);
+  const slides = wrap.querySelectorAll('.carousel-slide');
+  const slideWidth = slides[0].offsetWidth;
+  wrap.scrollTo({ left: index * slideWidth, behavior: 'smooth' });
+  const nav = document.getElementById(carouselId + '-nav');
+  nav.querySelectorAll('.carousel-dot').forEach((d, i) => d.classList.toggle('active', i === index));
+}
+
+// Auto-update dots on scroll
+document.querySelectorAll('.carousel-wrap').forEach(wrap => {
+  wrap.addEventListener('scroll', () => {
+    const index = Math.round(wrap.scrollLeft / wrap.offsetWidth);
+    const nav = document.getElementById(wrap.id + '-nav');
+    if (nav) nav.querySelectorAll('.carousel-dot').forEach((d, i) => d.classList.toggle('active', i === index));
+  });
+});
+</script>
+</body>
+</html>
