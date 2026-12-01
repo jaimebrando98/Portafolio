@@ -3,6 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Seguridad: Política de Contenidos (CSP), Referrer y Anti-Clickjacking -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://img.youtube.com https://i.ytimg.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; media-src 'self' https://media.githubusercontent.com; connect-src 'self'; base-uri 'self'; form-action 'self' https://formspree.io https://api.web3forms.com mailto:;">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<script>
+  // Evita que otras webs incrusten tu portafolio en un iframe oculto (Clickjacking)
+  if (window.top !== window.self) {
+    window.top.location = window.self.location;
+  }
+</script>
 <title>Portfolio — JB</title>
 <!--
 =============================================================
